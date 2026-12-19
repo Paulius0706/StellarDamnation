@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5: launch the Aspire App Host (orchestrates Api + dashboard)
+      "name": "debug",
+      "type": "dotnet",
+      "request": "launch",
+      "project": "${workspaceFolder}/StellarDamnation.AppHost/StellarDamnation.AppHost.csproj",
+      "preLaunchTask": "build",
+      "stopOnEntry": false
+    }
+  ]
+}

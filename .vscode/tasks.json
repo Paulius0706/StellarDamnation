@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "configurations": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/StellarDamnation.AppHost/StellarDamnation.AppHost.csproj",
+        "--nologo"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/StellarDamnation.AppHost/StellarDamnation.AppHost.csproj"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ],
+  "tasks": [
+    {
+      "type": "dotnet",
+      "task": "build",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "dotnet: build"
+    }
+  ]
+}

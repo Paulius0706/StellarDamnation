@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="StellarDamnation.Api/StellarDamnation.Api.csproj" />
+  <Project Path="StellarDamnation.AppHost/StellarDamnation.AppHost.csproj" />
+  <Project Path="StellarDamnation.Game/StellarDamnation.Game.csproj" />
+</Solution>
