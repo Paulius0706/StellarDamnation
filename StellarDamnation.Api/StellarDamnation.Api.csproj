@@ -8,10 +8,31 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Copied to the output folder so the OpenAPI generation step can read it there. -->
+    <Content Include="Properties\launchSettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>OpenApiDocumentPath</_Parameter1>
+      <_Parameter2>openapi/v1.json</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <Target Name="GenerateOpenApiDocument" AfterTargets="Build">
+    <PropertyGroup>
+      <OpenApiOutputDir>$(MSBuildThisFileDirectory)..\StellarDamnation.Web\src\api</OpenApiOutputDir>
+      <OpenApiOutputFile>$(OpenApiOutputDir)\v1.json</OpenApiOutputFile>
+    </PropertyGroup>
+    <MakeDir Directories="$(OpenApiOutputDir)" />
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectFullPath)&quot; --no-build -- --GenerateOpenApi &quot;$(OpenApiOutputFile)&quot;" ContinueOnError="WarnAndContinue" />
+  </Target>
 
 </Project>

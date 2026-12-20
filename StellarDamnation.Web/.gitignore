@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Api generated stuff
+src/api/generated/
+src/api/v1.json
