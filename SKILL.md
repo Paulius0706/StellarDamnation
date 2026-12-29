@@ -1,0 +1,1 @@
+- [Tickets](Skills/tickets.md) — ticket workflow for big tasks (referenced only when needed). Use it on big/multistep tasks or when getting reminded

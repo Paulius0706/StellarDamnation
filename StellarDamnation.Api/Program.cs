@@ -1,4 +1,7 @@
+using System.Text.RegularExpressions;
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 // Add services to the container.
 
@@ -51,32 +54,40 @@ app.MapGet("/swagger", () => Results.Content(
     """,
     "text/html"));
 
-// Handle --GenerateOpenApi argument to export OpenAPI document and exit
+// Handle --GenerateOpenApi argument to export the OpenAPI document and exit.
+// Runs on an ephemeral port so it never conflicts with a running API instance.
 var generateOpenApiIndex = Array.FindIndex(args, arg => arg == "--GenerateOpenApi");
-if (generateOpenApiIndex >= 0 && generateOpenApiIndex + 1 < args.Length)
+if (generateOpenApiIndex >= 0)
 {
     var outputPath = args[generateOpenApiIndex + 1];
 
-    // Read the URL from launchSettings.json (http profile) so the generated
-    // document stays in sync if the port changes there.
-    var launchSettingsPath = Path.Combine(AppContext.BaseDirectory, "Properties", "launchSettings.json");
-    using var launchSettingsDoc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(launchSettingsPath));
-    var applicationUrl = launchSettingsDoc.RootElement
-        .GetProperty("profiles").GetProperty("http").GetProperty("applicationUrl").GetString()
-        ?? throw new InvalidOperationException("Could not read applicationUrl from launchSettings.json.");
-    var address = applicationUrl.Split(';')[0]; // first URL is the http one
-
-    var task = app.RunAsync(address);
+    var task = app.RunAsync("http://127.0.0.1:0");
     await Task.Delay(2000); // Give the server time to start
 
+    var boundAddress = app.Services
+        .GetRequiredService<Microsoft.AspNetCore.Hosting.Server.IServer>()
+        .Features
+        .Get<Microsoft.AspNetCore.Hosting.Server.Features.IServerAddressesFeature>()!
+        .Addresses
+        .First();
+
+    // The OpenAPI document path is declared as assembly metadata in the csproj.
+    var documentPath = typeof(Program).Assembly
+        .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
+        .Cast<System.Reflection.AssemblyMetadataAttribute>()
+        .First(a => a.Key == "OpenApiDocumentPath")
+        .Value;
+
     using var client = new HttpClient();
-    var response = await client.GetStringAsync($"{address}/openapi/v1.json");
+    var response = await client.GetStringAsync($"{boundAddress}/{documentPath}");
 
     Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
     File.WriteAllText(outputPath, response);
-    
+
     Console.WriteLine($"OpenAPI document generated at: {outputPath}");
+    await app.StopAsync();
     return;
 }
 
 app.Run();
+

@@ -20,10 +20,11 @@ All projects should be named `StellarDamnation.<projectType>`.
 - On the game side, all data will be stored in a SQLite file for now (at least).
 - In the API project, use OpenAPI; each API should have a separate file. API groups should be separated by folders.
 
+## Skills
+
+- [csharp-dedup](Skills/csharp-dedup.md) — when writing C# code, never repeat function implementations; extract shared helpers that classes redirect to.
+- [tickets](Skills/tickets.md) — ticket workflow for big tasks.
+
 ## Future
 
 The game will eventually be integrated into Godot, but first we need to check if all things will work out this way. that why API project exist as middle man 
-
-## Skills
-
-- [Tickets](Skills/tickets.md) — ticket workflow for big tasks (referenced only when needed). Use it on big/multistep tasks or when getting reminded
