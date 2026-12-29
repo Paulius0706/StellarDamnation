@@ -1,0 +1,88 @@
+.save-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--code-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.save-manager-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.save-manager-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.save-select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.save-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.save-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.save-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-button-delete {
+  background: #d32f2f;
+  color: white;
+}
+
+.save-button-delete:hover:not(:disabled) {
+  background: #b71c1c;
+}
+
+.save-button-add {
+  background: #388e3c;
+  color: white;
+}
+
+.save-button-add:hover:not(:disabled) {
+  background: #2e7d32;
+}
+
+.save-error {
+  padding: 8px 12px;
+  background: #ffebee;
+  border: 1px solid #c62828;
+  border-radius: 4px;
+  color: #c62828;
+  font-size: 14px;
+}
